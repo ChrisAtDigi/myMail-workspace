@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: mymail-backend
+    env: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: JWT_SECRET
+        sync: false
+      - key: FRONTEND_URL
+        sync: false
+      - key: CHRIS_EMAIL
+        sync: false
+      - key: CHRIS_PASSWORD
+        sync: false
+      - key: KIRSTIE_EMAIL
+        sync: false
+      - key: KIRSTIE_PASSWORD
+        sync: false
+      - key: ZOHO_IMAP_HOST
+        sync: false
+      - key: ZOHO_IMAP_PORT
+        sync: false
+      - key: ZOHO_SMTP_HOST
+        sync: false
+      - key: ZOHO_SMTP_PORT
+        sync: false
